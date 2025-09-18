@@ -1,0 +1,30 @@
+services:
+  fact-s-00:
+    # La imagen ahora usa el artifactId del POM y una variable de entorno para la versión
+    image: facturacion:${FACTU_VERSION:-latest}
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+      replicas: 1     # Levanta 1 instancias
+#    container_name: fact-s-00
+#    ports:
+#      - 2000:8080
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - s2iNet
+    restart: unless-stopped
+    volumes:
+      - /home/opc/logs/factu/s2i/00:/app/logs
+    environment:
+      - SPRING_PROFILES_ACTIVE=s-00-prod
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.fact-s-00.rule=Host(`facturacion.s2i.00.prod.s2i`)"
+      - "traefik.http.routers.fact-s-00.entrypoints=web"
+      - "traefik.http.services.fact-s-00.loadbalancer.server.port=8080"
+networks:
+  s2iNet:
+    external: true

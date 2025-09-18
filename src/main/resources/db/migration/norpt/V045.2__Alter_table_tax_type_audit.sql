@@ -1,0 +1,1 @@
+alter table tax_types_audit add column code varchar(100);

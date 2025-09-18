@@ -1,0 +1,21 @@
+services:
+  dbcomcun:
+    image: postgres:latest
+    restart: unless-stopped
+    container_name: dbcomun
+    environment:
+      - POSTGRES_USER=comun
+      - POSTGRES_PASSWORD=jQs19x5u95hm
+      - POSTGRES_DB=comundb
+    ports:
+      - '5100:5432'
+    volumes:
+      - dbcomun_data:/var/lib/postgresql/data
+    networks:
+      - s2iNet
+volumes:
+  dbcomun_data:
+    driver: local
+networks:
+  s2iNet:
+    external: true

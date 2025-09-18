@@ -1,0 +1,1 @@
+alter table tax_types add column code varchar(100);

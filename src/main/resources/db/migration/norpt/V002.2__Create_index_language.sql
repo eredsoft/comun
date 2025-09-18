@@ -1,0 +1,1 @@
+create index idx_locale on language (locale);
